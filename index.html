@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>GP Attendance Tracking System</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px;
+      background: #f7f7f7;
+    }
+    h1 {
+      text-align: center;
+    }
+    h2, h3 {
+      margin-top: 0;
+    }
+    .card {
+      background: #ffffff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      margin-bottom: 20px;
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 8px;
+      margin-top: 4px;
+      box-sizing: border-box;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    textarea {
+      min-height: 70px;
+    }
+    button {
+      margin-top: 15px;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: bold;
+      background: #007bff;
+      color: white;
+    }
+    .status {
+      margin-top: 10px;
+      font-size: 0.9em;
+    }
+    .status.success {
+      color: green;
+    }
+    .status.error {
+      color: #b00020;
+    }
+    .small {
+      font-size: 0.85em;
+      color: #555;
+    }
+    .hidden {
+      display: none;
+    }
+    .conditionalSection {
+      margin-top: 10px;
+      padding: 10px;
+      border-left: 3px solid #007bff;
+      background: #f0f6ff;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>GP Attendance Tracking System</h1>
+  <p style="text-align:center;" class="small">
+    Confidential attendance tracking for GP learners and hospital coordinators.
+  </p>
+
+  <!-- ROLE SELECTOR -->
+  <div class="card">
+    <label for="roleSelect">I am a:</label>
+    <select id="roleSelect">
+      <option value="">-- Select --</option>
+      <option value="learner">GP Learner</option>
+      <option value="coordinator">Hospital Coordinator</option>
+    </select>
+    <p class="small">
+      Choose your role to open the correct form. All submissions are stored confidentially in the trainer's private database.
+    </p>
+  </div>
+
+  <!-- GP LEARNER FORM -->
+  <div class="card hidden" id="learnerFormCard">
+    <h2>GP Learner Attendance</h2>
+    <form id="learnerForm">
+      <input type="hidden" name="role" value="learner">
+
+      <label for="learnerName">Name</label>
+      <input type="text" id="learnerName" name="name" required>
+
+      <label for="learnerId">ID</label>
+      <input type="number" id="learnerId" name="idNumber" required>
+
+      <label for="learnerModule">Module</label>
+      <input type="text" id="learnerModule" name="module" placeholder="e.g. Pediatrics" required>
+
+      <!-- Entry type: hospital vs scientific -->
+      <label for="entryType">Entry Type</label>
+      <select id="entryType" name="entryType" required>
+        <option value="">Select...</option>
+        <option value="hospital">Hospital rotation / clinical duty</option>
+        <option value="scientific">Scientific activity</option>
+      </select>
+
+      <!-- Shared field -->
+      <label for="learnerDept">Place (Hospital / Clinic / Venue)</label>
+      <input type="text" id="learnerDept" name="place" placeholder="e.g. Adan Hospital, Lecture Hall">
+
+      <!-- HOSPITAL SECTION -->
+      <div id="hospitalSection" class="conditionalSection hidden">
+        <h3>Hospital Rotation Details</h3>
+
+        <label for="hospitalRotation">Hospital rotation</label>
+        <input type="text" id="hospitalRotation" name="hospitalRotation" placeholder="e.g. Yes, or type of rotation">
+
+        <label for="rotationName">Name of the rotation</label>
+        <input type="text" id="rotationName" name="rotationName" placeholder="e.g. NICU, Internal Medicine">
+
+        <label for="totalHours">Total hours requirement</label>
+        <input type="number" id="totalHours" name="totalHours" placeholder="e.g. 30">
+
+        <label for="attendanceDay">Attendance day</label>
+        <input type="text" id="attendanceDay" name="attendanceDay" placeholder="e.g. Sunday">
+
+        <label for="attendanceDate">Attendance date</label>
+        <input type="date" id="attendanceDate" name="attendanceDate">
+
+        <label for="attendanceTimeIn">Attendance time in</label>
+        <input type="time" id="attendanceTimeIn" name="attendanceTimeIn">
+
+        <label for="attendanceTimeOut">Attendance time out</label>
+        <input type="time" id="attendanceTimeOut" name="attendanceTimeOut">
+
+        <label for="logSheet">Log sheet (paste file link)</label>
+        <input type="text" id="logSheet" name="logSheet" placeholder="Paste Google Drive or file link">
+
+        <label for="feedbackCoordinator">Feedback for coordinator (file link or note)</label>
+        <input type="text" id="feedbackCoordinator" name="feedbackCoordinator" placeholder="Paste link or write brief note">
+
+        <label for="feedbackHospital">Feedback for hospital (file link or note)</label>
+        <input type="text" id="feedbackHospital" name="feedbackHospital" placeholder="Paste link or write brief note">
+
+        <label for="specificRequirement">Specific requirement per module</label>
+        <textarea id="specificRequirement" name="specificRequirement" placeholder="Any specific requirements for this module"></textarea>
+      </div>
+
+      <!-- SCIENTIFIC SECTION -->
+      <div id="scientificSection" class="conditionalSection hidden">
+        <h3>Scientific Activity Details</h3>
+
+        <label for="scientificActivity">Scientific activities (type)</label>
+        <input type="text" id="scientificActivity" name="scientificActivity" placeholder="e.g. Lecture, workshop, journal club">
+
+        <label for="lectureName">Name of lecture</label>
+        <input type="text" id="lectureName" name="lectureName" placeholder="Title of the lecture">
+
+        <label for="lectureDate">Date</label>
+        <input type="date" id="lectureDate" name="lectureDate">
+
+        <label for="lectureTimeIn">Time in</label>
+        <input type="time" id="lectureTimeIn" name="lectureTimeIn">
+
+        <label for="lectureTimeOut">Time out</label>
+        <input type="time" id="lectureTimeOut" name="lectureTimeOut">
+      </div>
+
+      <button type="submit">Submit Learner Entry</button>
+      <div id="learnerStatusMsg" class="status"></div>
+    </form>
+  </div>
+
+  <!-- HOSPITAL COORDINATOR FORM -->
+  <div class="card hidden" id="coordinatorFormCard">
+    <h2>Hospital Coordinator Attendance Confirmation</h2>
+    <form id="coordinatorForm">
+      <input type="hidden" name="role" value="coordinator">
+
+      <label for="hospitalName">Name of hospital</label>
+      <input type="text" id="hospitalName" name="hospitalName" required>
+
+      <label for="coordDept">Department</label>
+      <input type="text" id="coordDept" name="department" required>
+
+      <label for="gpName">Name of GP</label>
+      <input type="text" id="gpName" name="gpName" required>
+
+      <label for="coordAttendanceDay">Attendance day</label>
+      <input type="text" id="coordAttendanceDay" name="attendanceDay" placeholder="e.g. Sunday">
+
+      <label for="coordAttendanceDate">Attendance date</label>
+      <input type="date" id="coordAttendanceDate" name="attendanceDate">
+
+      <label for="coordTimeIn">Attendance time in</label>
+      <input type="time" id="coordTimeIn" name="attendanceTimeIn">
+
+      <label for="coordTimeOut">Attendance time out</label>
+      <input type="time" id="coordTimeOut" name="attendanceTimeOut">
+
+      <label for="endModuleEvaluation">End module evaluation</label>
+      <input type="text" id="endModuleEvaluation" name="endModuleEvaluation" placeholder="e.g. Excellent / Good / Needs improvement">
+
+      <button type="submit">Submit Coordinator Entry</button>
+      <div id="coordinatorStatusMsg" class="status"></div>
+    </form>
+  </div>
+
+  <div class="card small">
+    <strong>Confidentiality Notice:</strong>
+    All submissions are stored in confidential Google Sheets accessible only to the trainer.
+  </div>
+
+  <script>
+    // 1) Insert your Apps Script Web App URL here:
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyQ2otXg_i2MVjc9pSdbFqcvyalO09Lqv6VadM5MVlrtIMlNiiwB_bTGRdBGGPbPET82Q/exec
+';
+
+    const roleSelect = document.getElementById('roleSelect');
+    const learnerFormCard = document.getElementById('learnerFormCard');
+    const coordinatorFormCard = document.getElementById('coordinatorFormCard');
+
+    const entryTypeSelect = document.getElementById('entryType');
+    const hospitalSection = document.getElementById('hospitalSection');
+    const scientificSection = document.getElementById('scientificSection');
+
+    // Helper: get query parameter from URL
+    function getQueryParam(name) {
+      const params = new URLSearchParams(window.location.search);
+      return params.get(name);
+    }
+
+    function updateVisibleRole(role) {
+      if (role === 'learner') {
+        learnerFormCard.classList.remove('hidden');
+        coordinatorFormCard.classList.add('hidden');
+      } else if (role === 'coordinator') {
+        coordinatorFormCard.classList.remove('hidden');
+        learnerFormCard.classList.add('hidden');
+      } else {
+        learnerFormCard.classList.add('hidden');
+        coordinatorFormCard.classList.add('hidden');
+      }
+    }
+
+    function updateLearnerSection(type) {
+      if (type === 'hospital') {
+        hospitalSection.classList.remove('hidden');
+        scientificSection.classList.add('hidden');
+      } else if (type === 'scientific') {
+        scientificSection.classList.remove('hidden');
+        hospitalSection.classList.add('hidden');
+      } else {
+        hospitalSection.classList.add('hidden');
+        scientificSection.classList.add('hidden');
+      }
+    }
+
+    // On page load
+    window.addEventListener('DOMContentLoaded', () => {
+      const urlRole = getQueryParam('role');
+      const urlLearnerCode = getQueryParam('id');
+
+      if (urlRole === 'learner') {
+        roleSelect.value = 'learner';
+        updateVisibleRole('learner');
+      } else if (urlRole === 'coordinator') {
+        roleSelect.value = 'coordinator';
+        updateVisibleRole('coordinator');
+      }
+
+      // Pre-fill learner name/ID from localStorage or URL code (id used as code; name still typed)
+      if (urlLearnerCode) {
+        // If you want to use ID for the ?id parameter:
+        document.getElementById('learnerId').value = urlLearnerCode;
+        localStorage.setItem('learnerId', urlLearnerCode);
+      } else {
+        const storedId = localStorage.getItem('learnerId');
+        if (storedId) {
+          document.getElementById('learnerId').value = storedId;
+        }
+      }
+
+      // Remember learner ID locally
+      document.getElementById('learnerId').addEventListener('blur', () => {
+        const v = document.getElementById('learnerId').value.trim();
+        if (v) localStorage.setItem('learnerId', v);
+      });
+
+      // Default dates to today
+      const today = new Date().toISOString().substring(0, 10);
+      if (document.getElementById('attendanceDate')) {
+        document.getElementById('attendanceDate').value = today;
+      }
+      if (document.getElementById('lectureDate')) {
+        document.getElementById('lectureDate').value = today;
+      }
+      if (document.getElementById('coordAttendanceDate')) {
+        document.getElementById('coordAttendanceDate').value = today;
+      }
+    });
+
+    // Role selector
+    roleSelect.addEventListener('change', (e) => {
+      updateVisibleRole(e.target.value);
+    });
+
+    // Entry type selector (learner)
+    entryTypeSelect.addEventListener('change', (e) => {
+      updateLearnerSection(e.target.value);
+    });
+
+    // Generic form submission handler
+    function attachFormHandler(formId, statusId) {
+      const form = document.getElementById(formId);
+      const statusEl = document.getElementById(statusId);
+
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        statusEl.textContent = 'Saving...';
+        statusEl.className = 'status';
+
+        const formData = new FormData(form);
+
+        fetch(SCRIPT_URL, {
+          method: 'POST',
+          body: formData,
+          mode: 'no-cors'
+        })
+        .then(() => {
+          statusEl.textContent = 'Entry submitted successfully.';
+          statusEl.className = 'status success';
+
+          // Preserve some fields depending on form
+          if (formId === 'learnerForm') {
+            const name = document.getElementById('learnerName').value;
+            const id = document.getElementById('learnerId').value;
+            const module = document.getElementById('learnerModule').value;
+
+            form.reset();
+
+            document.getElementById('learnerName').value = name;
+            document.getElementById('learnerId').value = id;
+            document.getElementById('learnerModule').value = module;
+
+            const today = new Date().toISOString().substring(0, 10);
+            if (document.getElementById('attendanceDate')) {
+              document.getElementById('attendanceDate').value = today;
+            }
+            if (document.getElementById('lectureDate')) {
+              document.getElementById('lectureDate').value = today;
+            }
+            updateLearnerSection('');
+          } else if (formId === 'coordinatorForm') {
+            const hospital = document.getElementById('hospitalName').value;
+            const dept = document.getElementById('coordDept').value;
+
+            form.reset();
+
+            document.getElementById('hospitalName').value = hospital;
+            document.getElementById('coordDept').value = dept;
+
+            const today = new Date().toISOString().substring(0, 10);
+            if (document.getElementById('coordAttendanceDate')) {
+              document.getElementById('coordAttendanceDate').value = today;
+            }
+          }
+        })
+        .catch(err => {
+          console.error(err);
+          statusEl.textContent = 'Error submitting entry. Please try again.';
+          statusEl.className = 'status error';
+        });
+      });
+    }
+
+    attachFormHandler('learnerForm', 'learnerStatusMsg');
+    attachFormHandler('coordinatorForm', 'coordinatorStatusMsg');
+  </script>
+
+</body>
+</html>
